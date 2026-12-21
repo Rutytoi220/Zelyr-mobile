@@ -12,9 +12,27 @@ data class HealthResult(
     val message: String,
 )
 
+data class PairRequestResult(
+    val ok: Boolean,
+    val pairId: String?,
+    val code: String?,
+    val expiresInSeconds: Int,
+    val message: String,
+)
+
+data class PairStatusResult(
+    val status: String,
+    val token: String?,
+)
+
 object GatewayConfig {
     private val OK_TRUE_REGEX = Regex(""""ok"\s*:\s*true""", RegexOption.IGNORE_CASE)
     private val SERVICE_REGEX = Regex(""""service"\s*:\s*"([^"]+)"""")
+    private val PAIR_ID_REGEX = Regex(""""pair_id"\s*:\s*"([^"]+)"""")
+    private val CODE_REGEX = Regex(""""code"\s*:\s*"([0-9]{2})"""")
+    private val EXPIRES_REGEX = Regex(""""expires_in"\s*:\s*([0-9]+)""")
+    private val STATUS_REGEX = Regex(""""status"\s*:\s*"([^"]+)"""")
+    private val TOKEN_REGEX = Regex(""""token"\s*:\s*"([^"]*)"""")
 
     /**
      * Normalize and validate a user-entered Zelyr Gateway URL.
@@ -91,6 +109,61 @@ object GatewayConfig {
 
     fun buildHealthUrl(normalizedBaseUrl: String): String =
         normalizedBaseUrl.trimEnd('/') + "/v1/health"
+
+    fun buildPairRequestUrl(normalizedBaseUrl: String): String =
+        normalizedBaseUrl.trimEnd('/') + "/v1/pair/request"
+
+    fun buildPairStatusUrl(normalizedBaseUrl: String, pairId: String): String {
+        val encoded = URLEncoder.encode(pairId.trim(), StandardCharsets.UTF_8.name())
+        return normalizedBaseUrl.trimEnd('/') + "/v1/pair/status?id=$encoded"
+    }
+
+    /** Parse `POST /v1/pair/request` response (`{"pair_id", "code", "expires_in"}`). */
+    fun parsePairRequestResponse(statusCode: Int, body: String): PairRequestResult {
+        if (statusCode !in 200..299) {
+            return PairRequestResult(
+                ok = false,
+                pairId = null,
+                code = null,
+                expiresInSeconds = 0,
+                message = "Pairing request failed (HTTP $statusCode)",
+            )
+        }
+        val pairId = PAIR_ID_REGEX.find(body)?.groupValues?.getOrNull(1)
+        val code = CODE_REGEX.find(body)?.groupValues?.getOrNull(1)
+        val expires = EXPIRES_REGEX.find(body)?.groupValues?.getOrNull(1)?.toIntOrNull() ?: 90
+        return if (!pairId.isNullOrBlank() && !code.isNullOrBlank()) {
+            PairRequestResult(
+                ok = true,
+                pairId = pairId,
+                code = code,
+                expiresInSeconds = expires,
+                message = "Tap $code in the notification on your PC.",
+            )
+        } else {
+            PairRequestResult(
+                ok = false,
+                pairId = null,
+                code = null,
+                expiresInSeconds = 0,
+                message = "Unexpected pairing response from gateway.",
+            )
+        }
+    }
+
+    /** Parse `GET /v1/pair/status?id=...` response (`pending` | `approved` | `denied` | `expired`). */
+    fun parsePairStatusResponse(statusCode: Int, body: String): PairStatusResult {
+        if (statusCode !in 200..299) {
+            return PairStatusResult(status = "error", token = null)
+        }
+        val status = STATUS_REGEX.find(body)?.groupValues?.getOrNull(1)?.lowercase(Locale.ROOT) ?: "error"
+        val token = if (status == "approved") {
+            TOKEN_REGEX.find(body)?.groupValues?.getOrNull(1)
+        } else {
+            null
+        }
+        return PairStatusResult(status = status, token = token)
+    }
 
     /**
      * Build the WebView launch URL using a `#token=` hash fragment so bearer tokens

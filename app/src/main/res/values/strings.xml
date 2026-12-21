@@ -8,6 +8,14 @@
     <string name="setup_token_label">BEARER TOKEN (OPTIONAL)</string>
     <string name="setup_token_hint">Paste token (stored privately on device)</string>
     <string name="setup_test_btn">Test Connection</string>
+    <string name="setup_pair_btn">Pair with Zelyr</string>
+    <string name="setup_try_again_btn">Try Again</string>
+    <string name="setup_manual_toggle">Paste token manually</string>
+    <string name="setup_manual_toggle_hide">Hide manual token</string>
+    <string name="setup_pair_instruction">Tap %1$s in the notification on your PC</string>
+    <string name="setup_pair_cancel">Cancel Pairing</string>
+    <string name="setup_pair_denied">Pairing was denied or the wrong number was tapped.</string>
+    <string name="setup_pair_expired">Pairing request expired. Please try again.</string>
     <string name="setup_save_btn">Save &amp; Connect</string>
     <string name="setup_cancel_btn">Cancel</string>
     <string name="setup_footer_note">100% FOSS · Stored locally on device · No telemetry</string>

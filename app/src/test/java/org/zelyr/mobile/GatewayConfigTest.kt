@@ -68,4 +68,41 @@ class GatewayConfigTest {
         assertFalse(err.ok)
         assertEquals(401, err.statusCode)
     }
+
+    @Test
+    fun parsePairRequestResponse_extractsIdCodeAndExpiry() {
+        val ok = GatewayConfig.parsePairRequestResponse(
+            200,
+            """{"pair_id": "abc123_XYZ", "code": "42", "expires_in": 90}""",
+        )
+        assertTrue(ok.ok)
+        assertEquals("abc123_XYZ", ok.pairId)
+        assertEquals("42", ok.code)
+        assertEquals(90, ok.expiresInSeconds)
+
+        val fail = GatewayConfig.parsePairRequestResponse(429, """{"ok": false}""")
+        assertFalse(fail.ok)
+    }
+
+    @Test
+    fun parsePairStatusResponse_handlesAllLifecycleStates() {
+        val pending = GatewayConfig.parsePairStatusResponse(200, """{"status": "pending"}""")
+        assertEquals("pending", pending.status)
+        assertEquals(null, pending.token)
+
+        val approved = GatewayConfig.parsePairStatusResponse(
+            200,
+            """{"status": "approved", "token": "tok_secret_1"}""",
+        )
+        assertEquals("approved", approved.status)
+        assertEquals("tok_secret_1", approved.token)
+
+        val denied = GatewayConfig.parsePairStatusResponse(200, """{"status": "denied"}""")
+        assertEquals("denied", denied.status)
+        assertEquals(null, denied.token)
+
+        val expired = GatewayConfig.parsePairStatusResponse(200, """{"status": "expired"}""")
+        assertEquals("expired", expired.status)
+        assertEquals(null, expired.token)
+    }
 }
