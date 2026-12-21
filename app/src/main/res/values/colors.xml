@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="zelyr_bg">#0D1017</color>
+    <color name="zelyr_surface">#151923</color>
+    <color name="zelyr_surface_raised">#1B202C</color>
+    <color name="zelyr_line">#262C3B</color>
+    <color name="zelyr_text">#ECEFF4</color>
+    <color name="zelyr_muted">#98A2B3</color>
+    <color name="zelyr_accent">#A78BFA</color>
+    <color name="zelyr_green">#34D399</color>
+    <color name="zelyr_danger">#F87171</color>
+</resources>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Crisp geometric "Z." editorial mark -->
+    <path
+        android:fillColor="#ECEFF4"
+        android:pathData="M30,36 L68,36 L68,43 L42,65 L68,65 L68,72 L30,72 L30,65 L56,43 L30,43 Z" />
+    <path
+        android:fillColor="#A78BFA"
+        android:pathData="M73,65 m-5,0 a5,5 0,1 0,10 0 a5,5 0,1 0,-10 0" />
+</vector>

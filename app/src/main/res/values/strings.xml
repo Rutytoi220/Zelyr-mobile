@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Zelyr</string>
+    <string name="setup_title">Connect to Zelyr Gateway</string>
+    <string name="setup_subtitle">Enter your local LAN, Tailscale IP, or HTTPS MagicDNS gateway URL.</string>
+    <string name="setup_url_label">GATEWAY URL</string>
+    <string name="setup_url_hint">https://your-host.ts.net/</string>
+    <string name="setup_token_label">BEARER TOKEN (OPTIONAL)</string>
+    <string name="setup_token_hint">Paste token (stored privately on device)</string>
+    <string name="setup_test_btn">Test Connection</string>
+    <string name="setup_save_btn">Save &amp; Connect</string>
+    <string name="setup_cancel_btn">Cancel</string>
+    <string name="setup_footer_note">100% FOSS · Stored locally on device · No telemetry</string>
+    <string name="error_title">Gateway unreachable</string>
+    <string name="error_retry">Retry</string>
+    <string name="error_edit_gateway">Edit Gateway</string>
+    <string name="menu_reload">Reload</string>
+    <string name="menu_edit_gateway">Edit Gateway</string>
+    <string name="menu_open_browser">Open in Browser</string>
+    <string name="menu_more_desc">Gateway menu</string>
+    <string name="download_started">Downloading %1$s…</string>
+    <string name="download_failed">Download failed: %1$s</string>
+</resources>

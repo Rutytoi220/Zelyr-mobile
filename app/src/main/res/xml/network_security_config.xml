@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Android network_security_config does not support CIDR ranges (e.g. Tailscale 100.64.0.0/10).
+  Cleartext HTTP is permitted here only so user-configured private LAN/Tailscale gateways work;
+  GatewayConfig strictly rejects cleartext HTTP for non-private public hosts.
+-->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="true">
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+    </base-config>
+</network-security-config>

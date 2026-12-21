@@ -1,0 +1,8 @@
+Zelyr Mobile is a lightweight, 100% free and open-source Android client for connecting to your self-hosted Zelyr Gateway over HTTPS or private LAN/Tailscale networks.
+
+Features:
+- First-run Gateway setup with URL validation and live health check
+- Sharp dark editorial WebView matching the Zelyr Gateway WebUI
+- Strict origin isolation: your bearer token is never shared with external sites
+- Native file downloads into Downloads/ and native file uploads
+- Zero trackers, zero analytics, zero Google Play Services, and zero Firebase
