@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="36dp"
+    android:height="36dp"
+    android:viewportWidth="26"
+    android:viewportHeight="26">
+    <!-- Official Zelyr mark (exact geometry from zelyr.html) -->
+    <path
+        android:fillColor="#07060D"
+        android:pathData="M6,0 H20 A6,6 0 0,1 26,6 V20 A6,6 0 0,1 20,26 H6 A6,6 0 0,1 0,20 V6 A6,6 0 0,1 6,0 Z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M3,4 H19 V8.2 L9.8,17.8 H19 V22 H3 V17.8 L12.2,8.2 H3 Z" />
+    <path
+        android:fillColor="#A78BFA"
+        android:pathData="M20.5,18 H24.5 V22 H20.5 Z" />
+</vector>

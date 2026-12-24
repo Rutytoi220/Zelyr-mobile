@@ -4,11 +4,11 @@
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
-    <!-- Crisp geometric "Z." editorial mark -->
+    <!-- Official Zelyr geometric Z + square lavender dot (from zelyr.org SVG, centered in safe zone) -->
     <path
-        android:fillColor="#ECEFF4"
-        android:pathData="M30,36 L68,36 L68,43 L42,65 L68,65 L68,72 L30,72 L30,65 L56,43 L30,43 Z" />
+        android:fillColor="#FFFFFF"
+        android:pathData="M34,36 H66 V44.4 L47.6,63.6 H66 V72 H34 V63.6 L52.4,44.4 H34 Z" />
     <path
         android:fillColor="#A78BFA"
-        android:pathData="M73,65 m-5,0 a5,5 0,1 0,10 0 a5,5 0,1 0,-10 0" />
+        android:pathData="M69,64 H77 V72 H69 Z" />
 </vector>
